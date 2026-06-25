@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happiest Birthday, Saavage Nutan!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+        :root {
+            --warm-peach: #FFDAB9;
+            --blush-pink: #FFC0CB;
+            --lavender: #E6E6FA;
+            --creamy-white: #FFFDD0;
+            --sky-blue: #B0E2FF;
+            --rose-glow: #FF9AA2;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--creamy-white); overflow-x: hidden; color: #555; }
+
+        .section {
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff6f91; margin-bottom: 20px; }
+        
+        .photo-frame {
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            width: 80%;
+            max-width: 500px;
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover { transform: scale(1.05); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid white;
+        }
+
+        /* Navigation */
+        .nav-dots { position: fixed; right: 20px; top: 50%; z-index: 100; }
+        .dot { width: 12px; height: 12px; background: var(--rose-glow); border-radius: 50%; margin: 10px 0; cursor: pointer; }
+
+        /* Animation Keyframes */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome" class="section">
+        <h1>Happiest Birthday, Saavage Nutan!</h1>
+        <img src="photo1.jpg" alt="Saavage Nutan" class="photo-frame float">
+        <p>A day as special as you are.</p>
+    </div>
+
+    <div id="gallery" class="section" style="background: var(--lavender);">
+        <h2>Capturing Memories</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; width: 100%;">
+            <img src="photo2.jpg" class="photo-frame">
+            <img src="photo3.jpg" class="photo-frame">
+        </div>
+    </div>
+
+    <div id="letter" class="section">
+        <div class="glass-card">
+            <h1>Dear Saavage Nutan</h1>
+            <p>May your smile always shine brighter than every candle today and forever.</p>
+        </div>
+    </div>
+
+    <div class="nav-dots">
+        <div class="dot" onclick="document.getElementById('welcome').scrollIntoView()"></div>
+        <div class="dot" onclick="document.getElementById('gallery').scrollIntoView()"></div>
+    </div>
+
+    <script>
+        // Simple smooth scroll navigation
+        document.querySelectorAll('a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        console.log("Birthday website loaded for Saavage Nutan!");
+    </script>
+</body>
+</html>
