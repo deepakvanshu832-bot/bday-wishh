@@ -5,99 +5,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happiest Birthday, Saavage Nutan!</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
-
         :root {
-            --warm-peach: #FFDAB9;
-            --blush-pink: #FFC0CB;
+            --peach: #FFDAB9;
+            --blush: #FFC0CB;
             --lavender: #E6E6FA;
-            --creamy-white: #FFFDD0;
-            --sky-blue: #B0E2FF;
-            --rose-glow: #FF9AA2;
+            --cream: #FFFDD0;
+            --rose-gold: #B76E79;
+            --text-color: #5D4037;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Poppins', sans-serif; background-color: var(--creamy-white); overflow-x: hidden; color: #555; }
-
-        .section {
-            min-height: 100vh;
-            padding: 50px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
-
-        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff6f91; margin-bottom: 20px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', cursive; }
+        body { background: linear-gradient(135deg, var(--cream), var(--lavender)); color: var(--text-color); overflow-x: hidden; }
         
-        .photo-frame {
-            border: 8px solid white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-radius: 20px;
-            width: 80%;
-            max-width: 500px;
-            transition: transform 0.3s;
-        }
+        .section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; border-bottom: 2px dashed rgba(255,255,255,0.5); }
 
-        .photo-frame:hover { transform: scale(1.05); }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 30px;
-            border: 2px solid white;
-        }
+        h1 { font-size: 3rem; margin-bottom: 20px; color: var(--rose-gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .photo-frame { width: 80%; max-width: 500px; padding: 15px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin: 20px; transition: transform 0.3s; }
+        .photo-frame:hover { transform: scale(1.02); }
+        img { width: 100%; border-radius: 15px; }
 
         /* Navigation */
-        .nav-dots { position: fixed; right: 20px; top: 50%; z-index: 100; }
-        .dot { width: 12px; height: 12px; background: var(--rose-glow); border-radius: 50%; margin: 10px 0; cursor: pointer; }
+        .nav-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+        .dot { width: 12px; height: 12px; background: var(--rose-gold); border-radius: 50%; cursor: pointer; }
 
-        /* Animation Keyframes */
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
-        .float { animation: float 3s ease-in-out infinite; }
+        /* Slider */
+        .slider { width: 100%; max-width: 600px; position: relative; }
+        .slide { display: none; }
+        .slide.active { display: block; }
+        
+        /* Collage */
+        .collage { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 90%; margin-top: 30px; }
+
+        .letter { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.05); max-width: 600px; font-style: italic; }
     </style>
 </head>
 <body>
 
-    <div id="welcome" class="section">
-        <h1>Happiest Birthday, Saavage Nutan!</h1>
-        <img src="photo1.jpg" alt="Saavage Nutan" class="photo-frame float">
-        <p>A day as special as you are.</p>
-    </div>
+    <section class="section" id="s1">
+        <h1>Happiest Birthday Saavage Nutan!</h1>
+        <div class="photo-frame"><img src="photo1.jpg" alt="Saavage"></div>
+        <p>✨ Celebrating the most wonderful person today! ✨</p>
+    </section>
 
-    <div id="gallery" class="section" style="background: var(--lavender);">
-        <h2>Capturing Memories</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; width: 100%;">
-            <img src="photo2.jpg" class="photo-frame">
-            <img src="photo3.jpg" class="photo-frame">
+    <section class="section">
+        <h2>Our Birthday Queen</h2>
+        <div class="photo-frame" style="border: 5px solid var(--rose-gold);"><img src="photo2.jpg" alt="Queen"></div>
+        <p>May your day be filled with cake, laughter, and all the love in the world.</p>
+    </section>
+
+    <section class="section">
+        <h2>Sweet Memories</h2>
+        <div class="photo-frame" style="background: #fdf6e3; border: 2px solid #deb887;"><img src="photo3.jpg" alt="Memory"></div>
+    </section>
+
+    <section class="section">
+        <h2>Friendship Forever</h2>
+        <div class="photo-frame" style="border-radius: 50%; overflow: hidden;"><img src="photo4.jpg" alt="Friendship"></div>
+        <p>Grateful for every moment we've shared.</p>
+    </section>
+
+    <section class="section">
+        <h2>Your Radiant Smile</h2>
+        <div class="photo-frame" style="box-shadow: 0 0 20px var(--peach);"><img src="photo5.jpg" alt="Smile"></div>
+        <p>Your smile lights up every room you enter.</p>
+    </section>
+
+    <section class="section">
+        <h2>Cute Moments</h2>
+        <div class="photo-frame" style="transform: rotate(-2deg);"><img src="photo6.jpg" alt="Cute"></div>
+    </section>
+
+    <section class="section">
+        <h2>Our Journey</h2>
+        <div class="photo-frame"><img src="photo7.jpg" alt="Timeline"></div>
+    </section>
+
+    <section class="section">
+        <h2>Birthday Wishes</h2>
+        <div class="photo-frame"><img src="photo8.jpg" alt="Wishes"></div>
+    </section>
+
+    <section class="section">
+        <div class="slider">
+            <div class="slide active"><img src="photo9.jpg" alt="Slider 1"></div>
+            <div class="slide"><img src="photo10.jpg" alt="Slider 2"></div>
+            <div class="slide"><img src="photo11.jpg" alt="Slider 3"></div>
+            <button onclick="changeSlide(-1)">Prev</button>
+            <button onclick="changeSlide(1)">Next</button>
         </div>
-    </div>
+    </section>
 
-    <div id="letter" class="section">
-        <div class="glass-card">
-            <h1>Dear Saavage Nutan</h1>
-            <p>May your smile always shine brighter than every candle today and forever.</p>
+    <section class="section">
+        <div class="letter">
+            <h3>Dear Saavage Nutan,</h3>
+            <p>You are a gift to everyone around you. May your year be as bright as your soul...</p>
         </div>
-    </div>
+    </section>
 
-    <div class="nav-dots">
-        <div class="dot" onclick="document.getElementById('welcome').scrollIntoView()"></div>
-        <div class="dot" onclick="document.getElementById('gallery').scrollIntoView()"></div>
-    </div>
+    <section class="section">
+        <h1>Happiest Birthday Saavage Nutan!</h1>
+        <div class="collage">
+            <img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg">
+            <img src="photo4.jpg"><img src="photo5.jpg"><img src="photo6.jpg">
+            <img src="photo7.jpg"><img src="photo8.jpg"><img src="photo9.jpg">
+            <img src="photo10.jpg"><img src="photo11.jpg">
+        </div>
+        <p style="margin-top:20px;">May your smile always shine brighter than every candle today.</p>
+    </section>
 
     <script>
-        // Simple smooth scroll navigation
-        document.querySelectorAll('a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        console.log("Birthday website loaded for Saavage Nutan!");
+        // Simple Slider Logic
+        let index = 0;
+        function changeSlide(n) {
+            let slides = document.querySelectorAll('.slide');
+            slides[index].classList.remove('active');
+            index = (index + n + slides.length) % slides.length;
+            slides[index].classList.add('active');
+        }
     </script>
 </body>
 </html>
